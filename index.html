@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Commerce Sales Analysis | Nive Parmar</title>
+
+    <meta name="description"
+        content="Interactive E-Commerce Sales Analysis project by Nive Parmar, exploring sales, profit and customer performance using data analytics.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <div class="logo">
+            NP<span>.</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#insights">Insights</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+
+        <p class="eyebrow">DATA ANALYST PROJECT / 01</p>
+
+        <h1>
+            E-Commerce<br>
+            <span>Sales Analysis</span>
+        </h1>
+
+        <p class="hero-description">
+            Exploring business performance through data.
+            Discover sales trends, profitability and customer
+            behaviour through interactive visualizations.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#dashboard" class="primary-btn">
+                Explore Dashboard
+            </a>
+
+            <a href="#about" class="secondary-btn">
+                About Project
+            </a>
+
+        </div>
+
+        <div class="hero-footer">
+            <span>SQL</span>
+            <span>EXCEL</span>
+            <span>POWER BI</span>
+            <span>DATA ANALYTICS</span>
+        </div>
+
+    </section>
+
+
+    <!-- MAIN DASHBOARD -->
+    <section id="dashboard" class="content-section">
+
+        <p class="eyebrow">01 / VISUALIZATION</p>
+
+        <h2>Dashboard Overview</h2>
+
+        <p>
+            Explore the visual analysis of e-commerce
+            sales performance.
+        </p>
+
+        <div id="dashboardStatus" class="upload-section">
+            Loading E-Commerce Sales Dataset...
+        </div>
+
+
+        <div class="dashboard-container" id="dashboardContainer" hidden>
+
+
+            <!-- DASHBOARD FILTERS -->
+            <div class="filter-section">
+
+                <div class="filter-heading">
+                    <h2>Dashboard Filters</h2>
+                    <p>Filter your sales performance data</p>
+                </div>
+
+                <div class="filter-controls">
+
+                    <div class="filter-group">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="endDate">End Date</label>
+                        <input type="date" id="endDate">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="regionFilter">Select Region</label>
+
+                        <select id="regionFilter">
+                            <option value="All">All Regions</option>
+                            <option value="Central">Central</option>
+                            <option value="East">East</option>
+                            <option value="South">South</option>
+                            <option value="West">West</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="resetFilters">
+                        Reset Filters
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- KPI CARDS -->
+            <div class="dashboard-cards" id="dashboardCards"></div>
+
+
+            <!-- ALL 9 CHARTS -->
+            <div class="charts-grid">
+
+
+                <!-- CHART 1 -->
+                <div class="chart-box">
+                    <h3>Sales by Category</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+
+                <!-- CHART 2 -->
+                <div class="chart-box">
+                    <h3>Sales by Region</h3>
+                    <canvas id="regionChart"></canvas>
+                </div>
+
+
+                <!-- CHART 3 -->
+                <div class="chart-box">
+                    <h3>Sales by Year</h3>
+                    <canvas id="yearChart"></canvas>
+                </div>
+
+
+                <!-- CHART 4 -->
+                <div class="chart-box">
+                    <h3>Profit by Sub-Category</h3>
+                    <canvas id="profitChart"></canvas>
+                </div>
+
+
+                <!-- CHART 5 -->
+                <div class="chart-box">
+                    <h3>Sales by Segment</h3>
+                    <canvas id="segmentChart"></canvas>
+                </div>
+
+
+                <!-- CHART 6 -->
+                <div class="chart-box">
+                    <h3>Top 10 Products by Sales</h3>
+                    <canvas id="productChart"></canvas>
+                </div>
+
+
+                <!-- CHART 7 -->
+                <div class="chart-box">
+                    <h3>Profit by Category</h3>
+                    <canvas id="profitCategoryChart"></canvas>
+                </div>
+
+
+                <!-- CHART 8 -->
+                <div class="chart-box">
+                    <h3>Profit by Region</h3>
+                    <canvas id="profitRegionChart"></canvas>
+                </div>
+
+
+                <!-- CHART 9 -->
+                <div class="chart-box">
+                    <h3>Top 10 Customers by Sales</h3>
+                    <canvas id="customerChart"></canvas>
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="report-download">
+    <a href="reports/Ecommerce_Sales_Analysis_Professional_Report.pdf"
+       target="_blank" class="report-btn">
+        <span>📄</span> View Project Report
+    </a>
+
+    <a href="reports/Ecommerce_Sales_Analysis_Professional_Report.pdf"
+       download class="report-btn secondary">
+        <span>⬇</span> Download PDF
+    </a>
+</div>
+
+
+    <!-- INSIGHTS SECTION -->
+    <section id="insights" class="content-section insights-section">
+
+        <p class="eyebrow">02 / BUSINESS INTELLIGENCE</p>
+
+        <h2>Key Business Insights</h2>
+
+        <p>
+            Understanding the story behind the numbers.
+        </p>
+
+        <div class="insights-grid">
+
+            <div class="insight-card">
+                <span>01</span>
+                <h3>Sales Performance</h3>
+                <p>
+                    Analyze sales distribution across
+                    different product categories.
+                </p>
+            </div>
+
+            <div class="insight-card">
+                <span>02</span>
+                <h3>Regional Analysis</h3>
+                <p>
+                    Compare business performance
+                    across different geographical regions.
+                </p>
+            </div>
+
+            <div class="insight-card">
+                <span>03</span>
+                <h3>Profitability</h3>
+                <p>
+                    Explore profit contribution across
+                    products and sub-categories.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT PROJECT -->
+    <section id="about" class="content-section about-section">
+
+        <p class="eyebrow">03 / PROJECT INFORMATION</p>
+
+        <h2>About This Project</h2>
+
+        <p>
+            The E-Commerce Sales Analysis project focuses on
+            understanding business performance using a
+            Superstore sales dataset.
+        </p>
+
+        <p>
+            The analysis explores sales, profit, order volume,
+            product categories, customer segments and
+            regional performance.
+        </p>
+
+        <div class="project-details">
+
+            <div>
+                <span>PROJECT</span>
+                <h3>E-Commerce Sales Analysis</h3>
+            </div>
+
+            <div>
+                <span>DATASET</span>
+                <h3>Superstore</h3>
+            </div>
+
+            <div>
+                <span>TOOLS</span>
+                <h3>Excel / SQL / Power BI</h3>
+            </div>
+
+            <div>
+                <span>CREATED BY</span>
+                <h3>Nive Parmar</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h2>NP<span>.</span></h2>
+
+        <p>
+            Designed and developed by Nive Parmar
+        </p>
+
+        <p class="copyright">
+            © 2026 Nive Parmar
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
