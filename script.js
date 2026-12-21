@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const csvPath = "data/Superstore_Cleaning_Working_Copy.csv";
+    const csvPath = "Data/Superstore_Cleaning_Working_Copy.csv";
 
     const status = document.getElementById("dashboardStatus");
     const dashboard = document.getElementById("dashboardContainer");
